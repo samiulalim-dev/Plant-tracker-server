@@ -27,6 +27,12 @@ async function run() {
     const database = client.db("plantsDB");
     const collection = database.collection("plants");
 
+    app.get("/plants", async (req, res) => {
+      const cursor = collection.find();
+      const result = await cursor.toArray();
+      res.send(result);
+    });
+
     app.post("/plants", async (req, res) => {
       const addedPlants = req.body;
       // console.log(addedPlants);
