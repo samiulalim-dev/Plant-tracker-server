@@ -38,6 +38,14 @@ async function run() {
       const result = await collection.findOne(query);
       res.send(result);
     });
+    app.get("/latest", async (req, res) => {
+      const result = await collection
+        .find()
+        .sort({ _id: -1 })
+        .limit(6)
+        .toArray();
+      res.send(result);
+    });
 
     app.post("/plants", async (req, res) => {
       const addedPlants = req.body;
