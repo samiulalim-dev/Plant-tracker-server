@@ -47,6 +47,14 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/email/:email", async (req, res) => {
+      const email = req.params.email;
+
+      const filter = { email: email };
+      const result = await collection.find(filter).toArray();
+      res.send(result);
+    });
+
     app.post("/plants", async (req, res) => {
       const addedPlants = req.body;
       // console.log(addedPlants);
