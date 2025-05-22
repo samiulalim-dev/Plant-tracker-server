@@ -55,10 +55,25 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/careLevel/:careLevel", async (req, res) => {
+      const careLevel = req.params.careLevel;
+      // console.log(careLevel);
+      const filter = { careLevel: careLevel };
+      const result = await collection.find(filter).toArray();
+      res.send(result);
+    });
+
     app.post("/plants", async (req, res) => {
       const addedPlants = req.body;
       // console.log(addedPlants);
       const result = await collection.insertOne(addedPlants);
+      res.send(result);
+    });
+
+    app.delete("/plants/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await collection.deleteOne(query);
       res.send(result);
     });
 
