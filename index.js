@@ -28,7 +28,14 @@ async function run() {
     const collection = database.collection("plants");
 
     app.get("/plants", async (req, res) => {
-      const cursor = collection.find();
+      const careLevel = req.query.careLevel;
+      // console.log(careLevel);
+
+      let query = {};
+      if (careLevel) {
+        query.careLevel = careLevel;
+      }
+      const cursor = collection.find(query);
       const result = await cursor.toArray();
       res.send(result);
     });
@@ -55,18 +62,30 @@ async function run() {
       res.send(result);
     });
 
-    app.get("/careLevel/:careLevel", async (req, res) => {
-      const careLevel = req.params.careLevel;
-      // console.log(careLevel);
-      const filter = { careLevel: careLevel };
-      const result = await collection.find(filter).toArray();
-      res.send(result);
-    });
+    // app.get("/plants", async (req, res) => {
+    //   // let query = {};
+    //   // if (careLevel) {
+    //   //   query.careLevel = careLevel;
+    //   // }
+    //   // const result = await collection.find(query).toArray();
+    //   // res.send(result);
+    // });
 
     app.post("/plants", async (req, res) => {
       const addedPlants = req.body;
       // console.log(addedPlants);
       const result = await collection.insertOne(addedPlants);
+      res.send(result);
+    });
+
+    app.put("/plants/:id", async (req, res) => {
+      const id = req.params.id;
+      const plant = req.body;
+      const filter = { _id: new ObjectId(id) };
+      const updateDoc = {
+        $set: plant,
+      };
+      const result = await collection.updateOne(filter, updateDoc);
       res.send(result);
     });
 
