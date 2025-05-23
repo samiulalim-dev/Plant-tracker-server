@@ -61,16 +61,6 @@ async function run() {
       const result = await collection.find(filter).toArray();
       res.send(result);
     });
-
-    // app.get("/plants", async (req, res) => {
-    //   // let query = {};
-    //   // if (careLevel) {
-    //   //   query.careLevel = careLevel;
-    //   // }
-    //   // const result = await collection.find(query).toArray();
-    //   // res.send(result);
-    // });
-
     app.post("/plants", async (req, res) => {
       const addedPlants = req.body;
       // console.log(addedPlants);
